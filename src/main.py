@@ -7,10 +7,9 @@ team's entities from the HC IntelLab Data API and sends them to OpenCTI.
 
 import traceback
 
-from connectors_sdk import ExternalImportConnector
-
 from connector import ConnectorSettings, ConnectorState
 from connector.data_processors import EntitiesProcessor
+from connectors_sdk import ExternalImportConnector
 
 if __name__ == "__main__":
     try:

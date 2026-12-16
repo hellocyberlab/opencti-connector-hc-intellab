@@ -3,9 +3,12 @@ from datetime import timedelta
 
 import pytest
 from conftest import VALID_SETTINGS, settings_from
-from connectors_sdk import BaseExternalImportConnectorSettings, ConfigValidationError
-
 from connector import ConnectorSettings
+from connectors_sdk import (
+    BaseConfigModel,
+    BaseExternalImportConnectorSettings,
+    ConfigValidationError,
+)
 
 
 def with_hc(**overrides):
@@ -61,3 +64,30 @@ def test_invalid_settings_are_rejected(overrides):
 
     with pytest.raises(ConfigValidationError):
         settings_from(config)
+
+
+@pytest.mark.parametrize(
+    "settings_dict",
+    [
+        pytest.param(VALID_SETTINGS, id="full_valid_settings_dict"),
+        pytest.param(
+            {
+                "opencti": VALID_SETTINGS["opencti"],
+                "hc_intellab": VALID_SETTINGS["hc_intellab"],
+            },
+            id="minimal_valid_settings_dict",
+        ),
+    ],
+)
+def test_settings_should_accept_valid_input(settings_dict):
+    class FakeConnectorSettings(ConnectorSettings):
+        @classmethod
+        def _load_config_dict(cls, _, handler):
+            return handler(copy.deepcopy(settings_dict))
+
+    settings = FakeConnectorSettings()
+
+    assert isinstance(settings.opencti, BaseConfigModel)
+    assert isinstance(settings.connector, BaseConfigModel)
+    assert isinstance(settings.hc_intellab, BaseConfigModel)
+    assert str(settings.hc_intellab.api_url) == VALID_SETTINGS["hc_intellab"]["api_url"]

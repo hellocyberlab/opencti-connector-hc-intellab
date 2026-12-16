@@ -4,7 +4,6 @@ from unittest.mock import MagicMock
 
 import pytest
 from conftest import VALID_SETTINGS, settings_from
-
 from connector import ConnectorState
 from connector.data_processors import EntitiesProcessor
 from connector.data_processors.entities_processor import is_mitre_object

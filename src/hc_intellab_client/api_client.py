@@ -19,7 +19,6 @@ from datetime import datetime
 from typing import Any
 
 from connectors_sdk import BaseClientApi
-
 from hc_intellab_client.models import DataApiPage
 
 EXPORT_KEY_HEADER = "X-Export-Key"

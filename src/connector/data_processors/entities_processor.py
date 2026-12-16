@@ -20,11 +20,10 @@ from collections.abc import Generator, Iterable
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 
-from connectors_sdk import BaseDataProcessor
-from connectors_sdk.models import OrganizationAuthor, TLPMarking
-
 from connector.settings import ConnectorSettings
 from connector.state import ConnectorState
+from connectors_sdk import BaseDataProcessor
+from connectors_sdk.models import OrganizationAuthor, TLPMarking
 from hc_intellab_client import DataApiPage, DeletedEntity, HcIntellabClient
 
 if TYPE_CHECKING:
@@ -180,8 +179,12 @@ class EntitiesProcessor(BaseDataProcessor[ConnectorSettings, ConnectorState]):
             if self.tlp_marking.id not in markings:
                 markings.append(self.tlp_marking.id)
 
-            if object_type not in OBSERVABLE_TYPES:
-                stix_object.setdefault("created_by_ref", self.author.id)
+            # Keep an author already set by HC IntelLab; observables take none
+            if (
+                object_type not in OBSERVABLE_TYPES
+                and "created_by_ref" not in stix_object
+            ):
+                stix_object.update(created_by_ref=self.author.id)
 
             prepared.append(stix_object)
 
