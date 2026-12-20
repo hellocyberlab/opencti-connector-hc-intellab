@@ -11,7 +11,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "src"))
 
 from connector import ConnectorSettings  # noqa: E402
 
-API_URL = "https://kong.example.test/v1/data-api/api_123"
+API_URL = "https://api.example.test/v1/data-api/api_123"
 
 VALID_SETTINGS = {
     "opencti": {

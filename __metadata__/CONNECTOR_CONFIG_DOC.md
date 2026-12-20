@@ -8,7 +8,7 @@ Below is an exhaustive enumeration of all configurable parameters available, eac
 | -------- | ---- | -------- | --------------- | ------- | ----------- |
 | OPENCTI_URL | `string` | ✅ | Format: [`uri`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) |  | The base URL of the OpenCTI instance. |
 | OPENCTI_TOKEN | `string` | ✅ | Format: [`password`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) |  | The API token to connect to OpenCTI. |
-| HC_INTELLAB_API_URL | `string` | ✅ | Format: [`uri`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) |  | The Data API URL shown in HC IntelLab, e.g. `https://kong.hellocyberlab.io/v1/data-api/<api-id>`. The Data API's format must be STIX 2.1. |
+| HC_INTELLAB_API_URL | `string` | ✅ | Format: [`uri`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) |  | The Data API URL shown in HC IntelLab, e.g. `https://api.hellocyberlab.io/v1/data-api/<api-id>`. The Data API's format must be STIX 2.1. |
 | HC_INTELLAB_EXPORT_KEY | `string` | ✅ | Format: [`password`](https://json-schema.org/understanding-json-schema/reference/string#built-in-formats) |  | The Data API's auth code (sent in the `X-Export-Key` header). |
 | CONNECTOR_NAME | `string` |  | string | `"HC IntelLab"` | The name of the connector. |
 | CONNECTOR_SCOPE | `array` |  | string | `["Threat-Actor", "Intrusion-Set", "Malware", "Tool", "Infrastructure", "Identity", "Attack-Pattern", "Note", "Stix-Cyber-Observable"]` | The scope of the connector e.g., the type of entities the connector imports. |

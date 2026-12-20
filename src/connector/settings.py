@@ -54,7 +54,7 @@ class HcIntellabConfig(BaseConfigModel):
 
     api_url: HttpUrl = Field(
         description="The Data API URL shown in HC IntelLab, "
-        "e.g. `https://kong.hellocyberlab.io/v1/data-api/<api-id>`. "
+        "e.g. `https://api.hellocyberlab.io/v1/data-api/<api-id>`. "
         "The Data API's format must be STIX 2.1."
     )
     export_key: SecretStr = Field(

@@ -35,7 +35,7 @@ def client(monkeypatch):
 def test_the_url_is_split_into_base_and_api_id():
     client = HcIntellabClient(api_url=API_URL + "/", export_key="secret")
 
-    assert client._base_url == "https://kong.example.test/v1/data-api"
+    assert client._base_url == "https://api.example.test/v1/data-api"
     assert client._api_id == "api_123"
 
 
